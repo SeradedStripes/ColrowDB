@@ -1,12 +1,49 @@
 # ColrowDB
 
-## Overview
+**A lightweight, stateful database built in Rust.**
 
-Ever loved columnar databases but also row-based ones at the same time? ColrowDB is a hybrid database that combines the best of both worlds!  
-No more trading between the speed of columnar storage and the flexibility (and lightweight nature) of row-based storage.
-ColrowDB allows you to store your data in a way that suits your needs, whether you want to optimize for analytical queries or transactional workloads.
+ColrowDB is a local-first database designed around a few simple ideas:
 
-## Runtime Model
+* **Stateful**, your database state lives with the database.
+* **Offline**, no internet connection required.
+* **Lightweight**, minimal dependencies and a small footprint.
+* **Rust**, built from the ground up in Rust.
+* **Row + column storage**, starting with rows, with columnar storage planned.
+* **No SQL**, ColrowDB is not trying to be PostgreSQL.
 
-ColrowDB only runs in docker. This is because it is designed to be lightweight, portable, and relys on a very slim alpine image.
-It is also designed to be run in a containerized environment, making it easy to deploy and manage.
+## Status
+
+**Very early development**
+
+The storage engine is currently being built from the ground up. APIs, storage formats, and protocols are expected to change.
+
+## Architecture
+
+ColrowDB is a workspace containing the database engine, server, client library, query language, and supporting components.
+
+```text
+colrowdb/
+├── crates/
+│   ├── colrowdb/              # Database engine
+│   ├── colrowdb-server/       # Database server
+│   ├── colrowdb-client/       # Rust client
+│   ├── bql/                   # Better Query Language
+│   └── colrowdb-protocol/     # Wire protocol
+│
+└── bin/
+    └── colrowdb/              # CLI / server binary
+```
+
+## BQL
+
+ColrowDB does not use SQL.
+
+The planned query language is **BQL - Better Query Language**, designed specifically around ColrowDB rather than attempting to reproduce SQL.
+
+> BQL is currently experimental and subject to change.
+
+## License
+
+ColrowDB is licensed under the **Apache License 2.0**.
+
+See [`LICENSE.md`](LICENSE.md) for the full license text.
