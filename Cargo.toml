@@ -1,6 +1,18 @@
-[package]
-name = "colrowdb"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+resolver = "3"
 
-[dependencies]
+members = [
+    "crates/colrowdb",
+    "crates/colrowdb-server",
+    "crates/colrowdb-client",
+    "crates/bql",
+    "crates/colrowdb-protocol",
+    "bin/colrowdb",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/seradedstripes/colrowdb"
+rust-version = "1.95"
