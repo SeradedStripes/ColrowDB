@@ -26,7 +26,7 @@ colrowdb/
 ├── crates/
 │   ├── colrowdb/              # Database engine
 │   ├── colrowdb-server/       # Database server
-│   ├── colrowdb-client/       # Rust client
+│   ├── colrowdb-client/       # Rust client (crate to easily connect to ColrowDB)
 │   ├── bql/                   # Better Query Language
 │   └── colrowdb-protocol/     # Wire protocol
 │
